@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Математический замок 5.1 PRO — MathLock Studio</title>
+  <style>
+    :root {
+      --bg: #0f0c1b;
+      --card: #1b1736;
+      --border: #322a5e;
+      --text: #f3f1ff;
+      --muted: #b5add9;
+      --pink: #ff007f;
+      --purple: #7b2cbf;
+      --purple-hover: #9d4edd;
+      --mint: #00ff87;
+      --cyan: #00ffcc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top right, #23194a 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand span { color: var(--cyan); }
+
+    .badge {
+      font-size: 0.85rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: rgba(27, 23, 54, 0.8);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      padding: 58px 0 42px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    h1 .accent { color: var(--pink); }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+    }
+
+    .note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .demo-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .demo-task {
+      font-family: Consolas, monospace;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--pink);
+      margin: 12px 0 18px;
+    }
+
+    .demo-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .demo-controls input {
+      width: 130px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .demo-status {
+      min-height: 24px;
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    section { padding: 36px 0; }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--cyan);
+      font-size: 1.12rem;
+    }
+
+    .card p { color: var(--muted); font-size: 0.96rem; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .step-num {
+      display: inline-block;
+      color: var(--mint);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .buy-banner {
+      background: linear-gradient(135deg, rgba(123, 44, 191, 0.35), rgba(255, 0, 127, 0.2));
+      border: 1px solid var(--purple-hover);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--mint);
+      margin-bottom: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 26px 0 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .grid-3, .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">MathLock <span>Studio</span></div>
+      <div class="badge">Windows 10 / 11 (64-bit) • Версия 5.1 PRO</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Математический замок: <span class="accent">2 минуты пользы</span> перед играми</h1>
+          <p class="lead">
+            При включении Windows программа открывается на весь экран и просит решить пример или задачу
+            по школьной программе (1–11 класс). Рабочий стол открывается сразу после верного ответа.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://oplata.info/asp2/pay_wm.asp?id_d=6524715&lang=ru-RU" target="_blank" rel="noopener">
+              Купить ключ за 150 ₽ (автовыдача 24/7)
+            </a>
+            <a class="btn btn-secondary" href="https://disk.yandex.ru/d/f-XQ_GGMETvObw" target="_blank" rel="noopener">
+              Скачать установщик (.zip)
+            </a>
+          </div>
+          <p class="note">
+            1 ключ = 1 ПК бессрочно, без подписок и рекламы. При окне Windows SmartScreen нажмите «Подробнее» → «Выполнить в любом случае».
+          </p>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-label">Интерактивный пример</div>
+          <div class="demo-task" id="demoTask">(8 × 7) + 14 = ?</div>
+          <div class="demo-controls">
+            <input type="number" id="demoInput" placeholder="Ответ">
+            <button class="btn btn-primary" type="button" id="demoBtn">Проверить</button>
+          </div>
+          <div class="demo-status" id="demoStatus"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Вся школьная программа внутри</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1–4 класс</h3>
+            <p>Счёт до 20 и до 100, таблица умножения и деления, порядок действий, перевод величин, простые уравнения и текстовые задачи.</p>
+          </div>
+          <div class="card">
+            <h3>5–9 класс (ОГЭ)</h3>
+            <p>Дроби, проценты, пропорции, степени, квадратные уравнения, прогрессии, векторы и задачи по геометрии.</p>
+          </div>
+          <div class="card">
+            <h3>10–11 класс (ЕГЭ)</h3>
+            <p>Логарифмы, тригонометрия, производные, первообразные и интегралы, стереометрия и теория вероятностей.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Как получить программу и ключ за 2 минуты</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">ШАГ 1</span>
+            <h3>Скачайте архив</h3>
+            <p>Загрузите <code>MathGame_5.1_PRO_Setup.zip</code>, распакуйте и запустите мастер установки.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">ШАГ 2</span>
+            <h3>Оплатите лицензию</h3>
+            <p>Сразу после оплаты система Digiseller автоматически выдаст на экране и на почту ваш 16-значный ключ и ссылку на файл.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">ШАГ 3</span>
+            <h3>Активируйте и выберите класс</h3>
+            <p>Вставьте ключ из буфера и укажите класс. В феврале и марте программа сама напомнит обновить уровень.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="buy-banner">
+          <div>
+            <h2>Полная версия Math Lock 5.1 PRO</h2>
+            <p class="note">
+              Бесконечная генерация чисел • 4 победные анимации • Родительский пароль и настройка числа примеров в <code>settings.txt</code>
+            </p>
+          </div>
+          <div>
+            <div class="price">150 ₽</div>
+            <a class="btn btn-primary" href="https://oplata.info/asp2/pay_wm.asp?id_d=6524715&lang=ru-RU" target="_blank" rel="noopener">
+              Получить ключ автоматически
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 MathLock Studio. Все права защищены.</div>
+      <div>Поддержка: <a href="mailto:ed.zhunin@mail.ru" style="color: var(--cyan);">ed.zhunin@mail.ru</a></div>
+    </footer>
+  </div>
+
+  <script>
+    const tasks = [
+      { q: "(8 × 7) + 14 = ?", a: 70 },
+      { q: "(96 : 8) + 29 = ?", a: 41 },
+      { q: "15² - 125 = ?", a: 100 },
+      { q: "(14 × 5) - 23 = ?", a: 47 }
+    ];
+    let current = 0;
+
+    const taskEl = document.getElementById("demoTask");
+    const inputEl = document.getElementById("demoInput");
+    const statusEl = document.getElementById("demoStatus");
+    const btnEl = document.getElementById("demoBtn");
+
+    function checkDemo() {
+      const val = inputEl.value.trim();
+      if (val === "") {
+        statusEl.style.color = "#ffcc00";
+        statusEl.textContent = "Введите число.";
+        return;
+      }
+      if (Number(val) === tasks[current].a) {
+        statusEl.style.color = "#00ff87";
+        statusEl.textContent = "Верно! Доступ открыт. Следующий пример...";
+        inputEl.value = "";
+        current = (current + 1) % tasks.length;
+        setTimeout(() => {
+          taskEl.textContent = tasks[current].q;
+          statusEl.textContent = "";
+        }, 1200);
+      } else {
+        statusEl.style.color = "#ff4da6";
+        statusEl.textContent = "Неверно, попробуйте ещё раз.";
+      }
+    }
+
+    btnEl.addEventListener("click", checkDemo);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkDemo();
+    });
+  </script>
+</body>
+</html>
