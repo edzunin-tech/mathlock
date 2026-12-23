@@ -605,25 +605,18 @@
         submitBtn.textContent = 'Переходим к оплате...';
 
         try {
-            const response = await fetch(GAS_WEBAPP_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'text/plain;charset=utf-8'
-                },
-                body: JSON.stringify({
-                    email: email,
-                    amount: '150.00',
-                    product: 'Math Lock 5.1 PRO'
-                })
+            const targetUrl = GAS_WEBAPP_URL + "?email=" + encodeURIComponent(email);
+            const response = await fetch(targetUrl, {
+                method: 'GET'
             });
 
             const result = await response.json();
 
             if (result.error) {
-                throw new Error(result.error);
+                throw new Error(result.details && result.details.description ? result.details.description : result.error);
             }
 
-            const paymentUrl = result.confirmation_url || result.url || result.payment_url;
+            const paymentUrl = result.url || result.confirmation_url;
             if (paymentUrl) {
                 window.location.href = paymentUrl;
             } else {
