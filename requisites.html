@@ -1,65 +1,336 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Реквизиты и условия использования — MathLock Studio</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.6;
-            color: #e2e8f0;
-            max-width: 820px;
-            margin: 40px auto;
-            padding: 0 20px;
-            background: #0f172a;
-        }
-        .card {
-            background: #1e293b;
-            padding: 32px;
-            border-radius: 16px;
-            border: 1px solid #334155;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
-        h1 { font-size: 24px; margin-top: 0; color: #f8fafc; }
-        h2 { font-size: 18px; margin-top: 28px; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 8px; }
-        ul { padding-left: 20px; }
-        li { margin-bottom: 10px; }
-        a { color: #38bdf8; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .back-link { display: inline-block; margin-bottom: 18px; font-weight: 500; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оферта и реквизиты — MathLock Studio</title>
+  <meta name="description" content="Публичная оферта на предоставление простой (неисключительной) лицензии на программы «Математический замок 5.1 PRO» и «Русский замок 1.0 PRO», реквизиты самозанятого и контакты поддержки.">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-card: #121826;
+      --border: #232f48;
+      --text: #f3f6fc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    a:hover {
+      color: #60a5fa;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ШАПКА */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #60a5fa;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: var(--text);
+    }
+
+    /* КОНТЕНТ */
+    .page-wrap {
+      padding: 52px 0 72px;
+    }
+
+    .page-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+      margin-bottom: 10px;
+    }
+
+    .page-sub {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 1.02rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+      color: #e2e8f0;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .card ul {
+      margin: 8px 0 14px 20px;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .req-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .req-table td {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.96rem;
+    }
+
+    .req-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .req-table td:first-child {
+      color: var(--text-muted);
+      width: 40%;
+      padding-right: 16px;
+    }
+
+    .req-table td:last-child {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* ПОДВАЛ */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+
+      .card {
+        padding: 22px 18px;
+      }
+
+      .req-table td {
+        display: block;
+        width: 100% !important;
+        padding: 6px 0;
+        border-bottom: none;
+      }
+
+      .req-table tr {
+        display: block;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
 </head>
 <body>
-    <a href="index.html" class="back-link">← Вернуться на главную</a>
-    <div class="card">
-        <h1>Реквизиты продавца и условия предоставления ПО</h1>
 
-        <h2>1. Реквизиты правообладателя</h2>
-        <ul>
-            <li><strong>Наименование / Бренд:</strong> MathLock Studio</li>
-            <li><strong>Правовой статус:</strong> Плательщик налога на профессиональный доход (самозанятый, ФЗ № 422-ФЗ)</li>
-            <li><strong>ФИО:</strong> Жунин Дмитрий Андреевич</li>
-            <li><strong>ИНН:</strong> 352303323766</li>
-            <li><strong>Электронная почта поддержки:</strong> <a href="mailto:ed.zhunin@mail.ru">ed.zhunin@mail.ru</a></li>
-        </ul>
-
-        <h2>2. Описание товара и порядок оплаты</h2>
-        <p>Предметом реализации является предоставление неисключительного права (лицензионного ключа активации) на использование программы для ЭВМ <strong>«Математический замок 5.1 PRO» (MathLock Studio)</strong> для ОС Windows 10/11 (64-bit).</p>
-        <ul>
-            <li>Стоимость лицензии составляет <strong>150 рублей</strong> (единоразовый платёж, бессрочно на 1 ПК).</li>
-            <li>Оплата производится онлайн через платёжный сервис ЮKassa (банковские карты РФ, СБП, SberPay).</li>
-            <li>После подтверждения оплаты формируется официальный электронный чек в соответствии с 422-ФЗ.</li>
-        </ul>
-
-        <h2>3. Порядок доставки и возврата</h2>
-        <ul>
-            <li><strong>Доставка:</strong> Цифровой товар. Индивидуальный 16-значный серийный ключ активации и прямая ссылка на скачивание дистрибутива отправляются автоматически на указанный покупателем адрес электронной почты сразу после успешной оплаты.</li>
-            <li><strong>Возврат:</strong> Поскольку покупателю передаётся индивидуальный серийный ключ активации (цифровой контент / неисключительное право на ПО), после отправки ключа на электронную почту возврат денежных средств не производится, за исключением случаев невозможности запуска или активации программы по техническим причинам со стороны правообладателя.</li>
-        </ul>
-
-        <h2>4. Лицензионное соглашение (EULA)</h2>
-        <p>Приобретая ключ активации и устанавливая программу, пользователь принимает условия лицензионного соглашения конечного пользователя: лицензия предоставляется для личного некоммерческого использования на одном персональном компьютере (с привязкой к аппаратному идентификатору ПК). Запрещается декомпиляция, модификация и передача серийного ключа третьим лицам.</p>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">🔐</span>
+        <span>MathLock Studio</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Все программы</a>
+        <a href="math.html">Математический замок</a>
+        <a href="russian.html">Русский замок</a>
+        <a href="requisites.html" class="active">Оферта и реквизиты</a>
+      </nav>
     </div>
+  </header>
+
+  <main class="container page-wrap">
+    <h1 class="page-title">Оферта и реквизиты продавца</h1>
+    <p class="page-sub">Правовая информация, условия предоставления лицензий на программы MathLock Studio и контакты службы поддержки.</p>
+
+    <section class="card">
+      <h2>1. Реквизиты и контакты</h2>
+      <table class="req-table">
+        <tr>
+          <td>Продавец (Правообладатель)</td>
+          <td>Жунин Дмитрий Андреевич</td>
+        </tr>
+        <tr>
+          <td>Правовой статус</td>
+          <td>Плательщик налога на профессиональный доход (самозанятый, 422-ФЗ)</td>
+        </tr>
+        <tr>
+          <td>ИНН</td>
+          <td>352303323766</td>
+        </tr>
+        <tr>
+          <td>Программные продукты</td>
+          <td>«Математический замок 5.1 PRO», «Русский замок 1.0 PRO» (MathLock Studio)</td>
+        </tr>
+        <tr>
+          <td>Email службы поддержки</td>
+          <td><a href="mailto:ed.zhunin@mail.ru">ed.zhunin@mail.ru</a></td>
+        </tr>
+        <tr>
+          <td>Официальный сайт</td>
+          <td><a href="https://edzunin-tech.github.io/mathlock/">https://edzunin-tech.github.io/mathlock/</a></td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>2. Публичная оферта (лицензионный договор)</h2>
+      <p>Настоящий документ является официальным предложением (публичной офертой) самозанятого Жунина Дмитрия Андреевича (далее — «Правообладатель») заключить лицензионный договор на предоставление права использования программ для ЭВМ на изложенных ниже условиях.</p>
+
+      <h3>2.1. Предмет договора</h3>
+      <p>Правообладатель предоставляет Покупателю простую (неисключительную) бессрочную лицензию на использование выбранной программы для ОС Windows 10/11 (64-bit) на одном персональном компьютере (1 ПК):</p>
+      <ul>
+        <li><strong>«Математический замок 5.1 PRO»</strong> — образовательный тренажёр-блокировщик по математике (1–11 классы, ОГЭ, ЕГЭ);</li>
+        <li><strong>«Русский замок 1.0 PRO»</strong> — образовательный тренажёр-блокировщик по русскому языку (1–11 классы, ОГЭ, ЕГЭ).</li>
+      </ul>
+
+      <h3>2.2. Стоимость и порядок оплаты</h3>
+      <p>Стоимость лицензии на одну программу составляет <strong>150 (сто пятьдесят) рублей 00 копеек</strong> (НДС не облагается в связи с применением специального налогового режима «Налог на профессиональный доход» в соответствии с Федеральным законом № 422-ФЗ). Оплата производится единовременно через платёжный сервис ЮKassa.</p>
+
+      <h3>2.3. Порядок доставки ключа активации</h3>
+      <p>После подтверждения оплаты ссылка на скачивание установочного дистрибутива и уникальный 16-значный лицензионный ключ автоматически отправляются на адрес электронной почты (Email), указанный Покупателем при оформлении заказа, в течение нескольких минут.</p>
+
+      <h3>2.4. Возврат и техническая поддержка</h3>
+      <p>Поскольку программное обеспечение передаётся в электронной форме путём предоставления индивидуального лицензионного ключа активации, возврат средств после отправки ключа возможен только в случае подтверждённой технической неработоспособности программы на совместимой ОС Windows 10/11 (64-bit), которую не удалось устранить силами службы поддержки. По всем вопросам обращайтесь на <a href="mailto:ed.zhunin@mail.ru">ed.zhunin@mail.ru</a>.</p>
+
+      <h3>2.5. Обработка персональных данных</h3>
+      <p>Оформляя заказ, Покупатель даёт согласие на использование указанного адреса электронной почты исключительно для отправки лицензионного ключа, ссылки на дистрибутив, кассового чека и ответов службы поддержки. Данные не передаются третьим лицам, за исключением платёжного оператора в рамках проведения оплаты.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© 2026 MathLock Studio • Самозанятый Жунин Дмитрий Андреевич (ИНН 352303323766)</div>
+      <div class="footer-links">
+        <a href="index.html">Все программы</a>
+        <a href="math.html">Математический замок</a>
+        <a href="russian.html">Русский замок</a>
+        <a href="mailto:ed.zhunin@mail.ru">Поддержка: ed.zhunin@mail.ru</a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>

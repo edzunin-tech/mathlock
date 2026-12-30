@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Математический замок 5.1 PRO — тренажёр-блокировщик для Windows | MathLock Studio</title>
+  <meta name="description" content="Математический замок 5.1 PRO — программа для Windows 10/11, которая открывает доступ к компьютеру после решения примеров по математике за 1–11 класс (ОГЭ и ЕГЭ).">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #131c33;
+      --surface: #1e293b;
+      --surface-hover: #26354d;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 14px;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: #60a5fa;
+    }
+
+    code {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.9em;
+      color: #93c5fd;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* НАВИГАЦИЯ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      font-size: 1.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    /* КНОПКИ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-lg {
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+      color: #ffffff;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0 72px;
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* ДЕМО-КАРТОЧКА */
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .demo-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+
+    .demo-title {
+      margin-left: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .demo-body {
+      padding: 24px;
+    }
+
+    .grade-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 9px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .task-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .task-label {
+      font-size: 0.85rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+
+    .task-equation {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .demo-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .demo-form input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .demo-form input:focus {
+      border-color: var(--primary);
+    }
+
+    .demo-form .btn {
+      padding: 12px 18px;
+    }
+
+    .demo-feedback {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.6);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .demo-feedback.success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .demo-feedback.error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .demo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* СЕКЦИИ */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ШАГИ */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .step-item h4 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .step-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ПОКУПКА */
+    .checkout-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .checkout-info h2 {
+      font-size: 1.85rem;
+      margin-bottom: 18px;
+    }
+
+    .check-list {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 12px;
+      color: #cbd5e1;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .price-tag {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .price-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .price-note {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .checkout-form-wrap {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .checkout-form-wrap h3 {
+      margin-bottom: 18px;
+      font-size: 1.25rem;
+    }
+
+    .checkout-form-wrap label {
+      display: block;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .checkout-form-wrap input[type="email"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    .checkout-form-wrap input[type="email"]:focus {
+      border-color: var(--primary);
+    }
+
+    .checkbox-label {
+      display: flex !important;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem !important;
+      color: var(--text-muted) !important;
+      margin-bottom: 20px !important;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      margin-top: 4px;
+    }
+
+    .payment-status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .payment-status.info {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+    }
+
+    .payment-status.success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .payment-status.error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .secure-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ПОДВАЛ */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-small {
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .checkout-box {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .checkout-box {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- НАВИГАЦИЯ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🔐</span>
+        <span>MathLock <strong>Studio</strong></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="math.html" class="active">Математика 5.1</a>
+        <a href="russian.html">Русский 1.0</a>
+        <a href="requisites.html">Реквизиты и оферта</a>
+      </nav>
+      <a href="#buy" class="btn btn-sm btn-primary">Купить за 150 ₽</a>
+    </div>
+  </header>
+
+  <!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge">Версия 5.1 PRO • Windows 10 / 11 (64-bit)</div>
+        <h1>Математический замок — компьютер откроется после решения задач</h1>
+        <p class="hero-subtitle">
+          Программа запускается при включении Windows на весь экран и не пускает к играм и браузеру, пока ребёнок не решит заданное количество примеров для своего класса (1–11 кл., ОГЭ и ЕГЭ).
+        </p>
+        <div class="hero-actions">
+          <a href="#buy" class="btn btn-primary btn-lg">Получить ключ за 150 ₽</a>
+          <a href="#demo" class="btn btn-outline btn-lg">Попробовать демо</a>
+        </div>
+        <div class="hero-meta">
+          <span>✓ Разовая покупка навсегда</span>
+          <span>✓ Работает без интернета</span>
+          <span>✓ Ключ придёт на email сразу</span>
+        </div>
+      </div>
+
+      <!-- ИНТЕРАКТИВНЫЙ ДЕМО-ТРЕНАЖЁР -->
+      <div class="demo-card" id="demo">
+        <div class="demo-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="demo-title">Демо-режим: Математический замок 5.1</span>
+        </div>
+
+        <div class="demo-body">
+          <div class="grade-tabs">
+            <button type="button" class="tab-btn active" data-level="elementary">1–4 класс</button>
+            <button type="button" class="tab-btn" data-level="middle">5–9 класс</button>
+            <button type="button" class="tab-btn" data-level="high">10–11 (ЕГЭ)</button>
+          </div>
+
+          <div class="task-box">
+            <div class="task-label" id="task-category">Сложение • 2 класс</div>
+            <div class="task-equation" id="task-text">48 + 37 = ?</div>
+          </div>
+
+          <form id="demo-form" class="demo-form" autocomplete="off">
+            <input 
+              type="text" 
+              id="demo-answer" 
+              placeholder="Введите ответ..." 
+              inputmode="text"
+              required
+            >
+            <button type="submit" class="btn btn-primary">Проверить</button>
+          </form>
+
+          <div class="demo-feedback" id="demo-feedback">
+            Решите пример, чтобы разблокировать экран!
+          </div>
+
+          <div class="demo-footer">
+            <span>Решено в демо: <strong id="solved-count">0</strong></span>
+            <button type="button" class="link-btn" id="next-task-btn">Другой пример ↻</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Как устроена защита и обучение</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Надёжная блокировка экрана</h3>
+          <p>Окно открывается поверх всех программ при загрузке Windows. Обычными кнопками его не закрыть, а для родителей есть секретный пароль и экстренный выход (<code>Ctrl + Shift + Q</code>).</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎓</div>
+          <h3>Все классы: с 1-го по 11-й</h3>
+          <p>При первом запуске выбирается класс. В программе заложены задания от таблицы умножения и дробей до уравнений, логарифмов и задач формата ОГЭ/ЕГЭ.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚙️</div>
+          <h3>Гибкая настройка под ребёнка</h3>
+          <p>В файле настроек <code>settings.txt</code> можно указать нужное количество примеров за один запуск (от 1 и больше) и задать собственный родительский пароль.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎉</div>
+          <h3>4 победные анимации</h3>
+          <p>После правильного решения всех примеров программа хвалит ученика и запускает случайный визуальный эффект перед открытием рабочего стола.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ПОЛУЧИТЬ И УСТАНОВИТЬ -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Установка за 2 минуты</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <h4>Оплатите лицензию</h4>
+          <p>Укажите ваш email в форме ниже и оплатите 150 ₽ через ЮKassa (СБП или банковской картой).</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <h4>Получите письмо</h4>
+          <p>Сразу после оплаты на указанную почту автоматически придёт ключ активации и ссылка на установщик.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <h4>Установите и активируйте</h4>
+          <p>Запустите установщик на ПК с Windows 10/11, введите ключ один раз — и тренажёр готов к работе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК ПОКУПКИ (ЮKASSA + GOOGLE APPS SCRIPT) -->
+  <section class="section" id="buy">
+    <div class="container">
+      <div class="checkout-box">
+        <div class="checkout-info">
+          <span class="badge">Лицензия PRO</span>
+          <h2>Математический замок 5.1 PRO</h2>
+          <ul class="check-list">
+            <li>Бессрочная лицензия на 1 компьютер (Windows 10/11 64-bit)</li>
+            <li>Все 11 классов (1–11 кл., подготовка к ОГЭ и ЕГЭ)</li>
+            <li>Мгновенная автоматическая доставка ключа и дистрибутива на email</li>
+            <li>Официальный чек от самозанятого (НПД)</li>
+          </ul>
+          <div class="price-tag">
+            <span class="price-value">150 ₽</span>
+            <span class="price-note">единоразово, без подписок</span>
+          </div>
+        </div>
+
+        <div class="checkout-form-wrap">
+          <h3>Оформление заказа</h3>
+          <form id="payment-form">
+            <label for="customer-email">Ваш Email (сюда придёт ключ и ссылка):</label>
+            <input 
+              type="email" 
+              id="customer-email" 
+              name="email" 
+              placeholder="name@example.ru" 
+              required
+            >
+
+            <label class="checkbox-label">
+              <input type="checkbox" id="agree-terms" required>
+              <span>
+                Согласен с условиями <a href="requisites.html" target="_blank">оферты</a> и обработкой email для доставки ключа.
+              </span>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-block" id="pay-btn">
+              Перейти к оплате — 150 ₽
+            </button>
+          </form>
+
+          <div id="payment-status" class="payment-status" style="display: none;"></div>
+          <p class="secure-note">🔒 Безопасная оплата через ЮKassa (СБП, Мир, Visa, Mastercard)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MathLock Studio</strong> © 2026
+        <p class="footer-small">Самозанятый (НПД) • Жунин Дмитрий Андреевич • ИНН 352303323766</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Все программы</a>
+        <a href="russian.html">Русский замок 1.0 PRO</a>
+        <a href="requisites.html">Реквизиты и поддержка</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ЛОГИКА ДЕМО-ТРЕНАЖЁРА И ОПЛАТЫ -->
+  <script>
+    // 1. ИНТЕРАКТИВНЫЙ ДЕМО-ТРЕНАЖЁР
+    const tasksPool = {
+      elementary: [
+        { cat: "Сложение • 2 класс", q: "48 + 37 = ?", a: "85" },
+        { cat: "Таблица умножения • 3 класс", q: "7 × 8 = ?", a: "56" },
+        { cat: "Деление • 3 класс", q: "72 ÷ 9 = ?", a: "8" },
+        { cat: "Порядок действий • 4 класс", q: "15 + 6 × 4 = ?", a: "39" },
+        { cat: "Вычитание • 4 класс", q: "1000 − 365 = ?", a: "635" }
+      ],
+      middle: [
+        { cat: "Уравнения • 6 класс", q: "3x − 12 = 15  →  x = ?", a: "9" },
+        { cat: "Отрицательные числа • 6 класс", q: "−18 + 25 − 12 = ?", a: "-5" },
+        { cat: "Степени и корни • 8 класс", q: "√144 + 2³ = ?", a: "20" },
+        { cat: "Проценты • 6 класс", q: "25% от числа 240 = ?", a: "60" },
+        { cat: "Квадратное уравнение (ОГЭ) • 9 класс", q: "Меньший корень: x² − 5x + 6 = 0", a: "2" }
+      ],
+      high: [
+        { cat: "Логарифмы (ЕГЭ) • 10 класс", q: "log₂(32) + log₃(9) = ?", a: "7" },
+        { cat: "Показательные уравнения (ЕГЭ) • 11 класс", q: "3^(x − 1) = 27  →  x = ?", a: "4" },
+        { cat: "Производная (ЕГЭ) • 11 класс", q: "f(x) = x³ − 4x. Найдите f'(2)", a: "8" },
+        { cat: "Тригонометрия • 10 класс", q: "4 · sin(30°) + 6 · cos(60°) = ?", a: "5" },
+        { cat: "Прогрессии (ЕГЭ) • 11 класс", q: "a₁ = 3, d = 4. Найдите a₅", a: "19" }
+      ]
+    };
+
+    let currentLevel = "elementary";
+    let currentIndex = 0;
+    let solvedCount = 0;
+
+    const taskCategoryEl = document.getElementById("task-category");
+    const taskTextEl = document.getElementById("task-text");
+    const demoForm = document.getElementById("demo-form");
+    const demoInput = document.getElementById("demo-answer");
+    const demoFeedback = document.getElementById("demo-feedback");
+    const solvedCountEl = document.getElementById("solved-count");
+    const nextTaskBtn = document.getElementById("next-task-btn");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+
+    function renderTask() {
+      const list = tasksPool[currentLevel];
+      const item = list[currentIndex % list.length];
+      taskCategoryEl.textContent = item.cat;
+      taskTextEl.textContent = item.q;
+      demoInput.value = "";
+      demoInput.focus();
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLevel = btn.dataset.level;
+        currentIndex = 0;
+        demoFeedback.textContent = "Решите пример, чтобы разблокировать экран!";
+        demoFeedback.className = "demo-feedback";
+        renderTask();
+      });
+    });
+
+    nextTaskBtn.addEventListener("click", () => {
+      currentIndex++;
+      demoFeedback.textContent = "Новый пример загружен.";
+      demoFeedback.className = "demo-feedback";
+      renderTask();
+    });
+
+    demoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const userVal = demoInput.value.trim().replace(",", ".");
+      const correctVal = tasksPool[currentLevel][currentIndex % tasksPool[currentLevel].length].a;
+
+      if (userVal === correctVal) {
+        solvedCount++;
+        solvedCountEl.textContent = solvedCount;
+        demoFeedback.textContent = "🎉 Верно! Замок открыт. Загружаем следующий пример...";
+        demoFeedback.className = "demo-feedback success";
+        currentIndex++;
+        setTimeout(renderTask, 900);
+      } else {
+        demoFeedback.textContent = "❌ Неверно. В реальной программе окно остаётся заблокированным — попробуйте ещё раз!";
+        demoFeedback.className = "demo-feedback error";
+        demoInput.select();
+      }
+    });
+
+    // 2. ОПЛАТА ЧЕРЕЗ GOOGLE APPS SCRIPT + ЮKASSA
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby1Z-_e1Ga_j4Mn0F5QOXgDp0VjJUCteeKKx7UgBhGeN9w7oW0wZuVhTPvvD4x_WI5M-w/exec";
+
+    const paymentForm = document.getElementById("payment-form");
+    const emailInput = document.getElementById("customer-email");
+    const payBtn = document.getElementById("pay-btn");
+    const statusBox = document.getElementById("payment-status");
+
+    // Проверяем возврат пользователя после успешной оплаты (?paid=1)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("paid") === "1") {
+      statusBox.style.display = "block";
+      statusBox.className = "payment-status success";
+      statusBox.innerHTML = "✅ <strong>Оплата прошла успешно!</strong> Ключ активации и ссылка на скачивание отправлены на ваш email. Проверьте папку «Входящие» или «Спам».";
+      document.getElementById("buy").scrollIntoView({ behavior: "smooth" });
+    }
+
+    paymentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      payBtn.disabled = true;
+      payBtn.textContent = "Создаём счёт в ЮKassa...";
+      statusBox.style.display = "block";
+      statusBox.className = "payment-status info";
+      statusBox.textContent = "Пожалуйста, подождите 2–3 секунды, формируется платёжная ссылка...";
+
+      try {
+        const requestUrl = `${GAS_WEB_APP_URL}?email=${encodeURIComponent(email)}&product=math`;
+        const response = await fetch(requestUrl, { method: "GET" });
+        const data = await response.json();
+
+        if (data && data.url) {
+          statusBox.textContent = "Перенаправляем на страницу оплаты ЮKassa...";
+          window.location.href = data.url;
+        } else {
+          throw new Error(data.error || "Не удалось получить ссылку на оплату.");
+        }
+      } catch (err) {
+        statusBox.className = "payment-status error";
+        statusBox.innerHTML = `Ошибка при создании платежа: ${err.message}. Попробуйте ещё раз или напишите в поддержку: <a href="mailto:ed.zhunin@mail.ru">ed.zhunin@mail.ru</a>.`;
+        payBtn.disabled = false;
+        payBtn.textContent = "Перейти к оплате — 150 ₽";
+      }
+    });
+  </script>
+</body>
+</html>

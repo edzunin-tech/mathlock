@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Русский замок 1.0 PRO — тренажёр грамотности для школьников (1–11 класс) | MathLock Studio</title>
+  <meta name="description" content="Русский замок 1.0 PRO — тренажёр грамотности для Windows 10/11: 1100 заданий по орфографии, пунктуации, ударениям и паронимам (1–11 кл., ОГЭ и ЕГЭ) с подсказками правил.">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-card: #121826;
+      --bg-elevated: #192236;
+      --border: #232f48;
+      --text: #f3f6fc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --radius: 16px;
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    a:hover {
+      color: #60a5fa;
+    }
+
+    code {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.88em;
+      color: #93c5fd;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ШАПКА */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #60a5fa;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: var(--text);
+    }
+
+    /* КНОПКИ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-lg {
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-elevated);
+      color: #ffffff;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 60px 0 72px;
+      background: radial-gradient(circle at 80% 15%, rgba(59, 130, 246, 0.14), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .symbol-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #60a5fa;
+      font-size: 1.45rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-bullets {
+      list-style: none;
+      margin-bottom: 28px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #dbe4f3;
+      font-size: 0.96rem;
+    }
+
+    .hero-bullets li span {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ДЕМО-ТРЕНАЖЁР */
+    .demo-window {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #080b13;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .demo-dots i {
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .demo-dots i:nth-child(1) { background: #ef4444; }
+    .demo-dots i:nth-child(2) { background: #f59e0b; }
+    .demo-dots i:nth-child(3) { background: #10b981; }
+
+    .demo-bar-title {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .demo-content {
+      padding: 24px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .problem-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .problem-meta {
+      font-size: 0.82rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+
+    .problem-eq {
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .problem-hint {
+      margin-top: 8px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .demo-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .demo-form input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .demo-form input:focus {
+      border-color: var(--accent);
+    }
+
+    .demo-msg {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(11, 15, 25, 0.7);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .demo-msg.ok {
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .demo-msg.err {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .demo-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .text-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* СЕКЦИИ */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-border {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* ОПЛАТА */
+    .buy-box {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .buy-info h2 {
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+    }
+
+    .buy-sub {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .buy-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      margin-bottom: 26px;
+    }
+
+    .buy-list li {
+      position: relative;
+      padding-left: 24px;
+      color: #dbe4f3;
+      font-size: 0.95rem;
+    }
+
+    .buy-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .price-big {
+      font-size: 2.4rem;
+      font-weight: 800;
+    }
+
+    .price-caption {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .buy-form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .buy-form-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .buy-form-card input[type="email"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    .buy-form-card input[type="email"]:focus {
+      border-color: var(--accent);
+    }
+
+    .agree-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .agree-row input {
+      margin-top: 4px;
+    }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .status-box.info {
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+    }
+
+    .status-box.ok {
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .status-box.err {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .pay-note {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+
+    .faq-item h4 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .faq-item p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* ПОДВАЛ */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .buy-box {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .buy-box {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- НАВИГАЦИЯ (В СТИЛЕ ГЛАВНОЙ СТРАНИЦЫ) -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">🔐</span>
+        <span>MathLock Studio</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Все программы</a>
+        <a href="math.html">Математический замок</a>
+        <a href="russian.html" class="active">Русский замок</a>
+        <a href="requisites.html">Оферта и реквизиты</a>
+      </nav>
+      <a href="#buy" class="btn btn-sm btn-primary">Купить за 150 ₽</a>
+    </div>
+  </header>
+
+  <!-- ПЕРВЫЙ ЭКРАН + ДЕМО-ТРЕНАЖЁР -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">Версия 1.0 PRO • Новинка • Windows 10 / 11 (64-bit)</div>
+        <div class="hero-title-row">
+          <div class="symbol-box">АЯ</div>
+          <h1>Русский замок</h1>
+        </div>
+        <p class="hero-desc">
+          Тренажёр грамотности на каждый день: 1100 заданий по орфографии, пунктуации, ударениям и паронимам с подсказками правил. Рабочий стол открывается сразу после верных ответов.
+        </p>
+        <ul class="hero-bullets">
+          <li><span>✓</span> <strong>1–4 кл.:</strong> жи-ши, безударные гласные, словарные слова, падежи</li>
+          <li><span>✓</span> <strong>5–9 кл.:</strong> чередования корней, приставки пре-/при-, Н/НН, ОГЭ</li>
+          <li><span>✓</span> <strong>10–11 кл.:</strong> орфоэпия ФИПИ, паронимы, задания ЕГЭ №4, 5, 7, 9–15</li>
+          <li><span>✓</span> 4 тематические русские анимации (Азбука, Хохлома, Перо, 5+)</li>
+        </ul>
+        <div class="hero-actions">
+          <a href="#buy" class="btn btn-primary btn-lg">Купить навсегда — 150 ₽</a>
+          <a href="#demo" class="btn btn-secondary btn-lg">Проверить в демо</a>
+        </div>
+      </div>
+
+      <!-- ИНТЕРАКТИВНЫЙ ДЕМО-ТРЕНАЖЁР ПО РУССКОМУ ЯЗЫКУ -->
+      <div class="demo-window" id="demo">
+        <div class="demo-bar">
+          <div class="demo-dots"><i></i><i></i><i></i></div>
+          <span class="demo-bar-title">Русский замок 1.0 PRO — Демо</span>
+        </div>
+
+        <div class="demo-content">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-level="elementary">1–4 класс</button>
+            <button type="button" class="tab-btn" data-level="middle">5–9 класс</button>
+            <button type="button" class="tab-btn" data-level="high">10–11 (ЕГЭ)</button>
+          </div>
+
+          <div class="problem-card">
+            <div class="problem-meta" id="task-category">Орфография • 2 класс</div>
+            <div class="problem-eq" id="task-text">Вставьте букву: ч...ща (а / я)</div>
+            <div class="problem-hint" id="task-hint">Напишите пропущенную букву или слово целиком</div>
+          </div>
+
+          <form id="demo-form" class="demo-form" autocomplete="off">
+            <input 
+              type="text" 
+              id="demo-answer" 
+              placeholder="Ваш ответ..." 
+              required
+            >
+            <button type="submit" class="btn btn-primary" style="padding: 12px 18px;">Ответить</button>
+          </form>
+
+          <div class="demo-msg" id="demo-feedback">
+            Выполните задание, чтобы разблокировать рабочий стол!
+          </div>
+
+          <div class="demo-bottom">
+            <span>Решено в демо: <strong id="solved-count">0</strong></span>
+            <button type="button" class="text-btn" id="next-task-btn">Другое задание ↻</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОГРАММА ПО КЛАССАМ И ВОЗМОЖНОСТИ -->
+  <section class="section section-border">
+    <div class="container">
+      <div class="section-head">
+        <h2>Почему это работает лучше уговоров</h2>
+        <p>Правило задаёт компьютер, а не родители. Ребёнок воспринимает 2–3 задания как короткий уровень перед запуском любимой игры.</p>
+      </div>
+
+      <div class="cards-3">
+        <div class="card">
+          <span class="card-tag">1100 заданий • 1–11 классы</span>
+          <h3>Подстраивается под рост ребёнка</h3>
+          <p>По 100 уникальных заданий на каждый класс — от базовых орфограмм до ловушек ОГЭ и ЕГЭ (№4, 5, 7, 9–15). Каждую весну (в феврале–марте) программа предложит перейти в следующий класс.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Подсказки и settings.txt</span>
+          <h3>Обучает, а не просто проверяет</h3>
+          <p>При ошибке программа показывает правило, чтобы ребёнок запомнил верное написание. Родители могут задать пароль для мгновенного входа и настроить число заданий в <code>settings.txt</code>.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">4 тематические анимации</span>
+          <h3>Азбука, Хохлома, Перо и 5+</h3>
+          <p>После правильных ответов на все задания программа хвалит ученика и запускает одну из четырёх тематических русских анимаций перед открытием рабочего стола.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК ПОКУПКИ (ЮKASSA + GOOGLE APPS SCRIPT) -->
+  <section class="section section-border" id="buy">
+    <div class="container">
+      <div class="buy-box">
+        <div class="buy-info">
+          <div class="pill">Версия 1.0 PRO • Windows 10 / 11 (64-bit)</div>
+          <h2>Русский замок</h2>
+          <p class="buy-sub">Разовая покупка — бессрочная лицензия на 1 ПК без ежемесячных списаний и рекламы.</p>
+
+          <ul class="buy-list">
+            <li>База из 1100 заданий для 1–11 классов (орфография, пунктуация, ОГЭ и ЕГЭ)</li>
+            <li>Работает полностью автономно (интернет после активации не нужен)</li>
+            <li>Мгновенная доставка 16-значного ключа и установщика на email 24/7</li>
+            <li>Официальный чек от самозанятого (НПД)</li>
+          </ul>
+
+          <div class="price-row">
+            <span class="price-big">150 ₽</span>
+            <span class="price-caption">навсегда на 1 ПК</span>
+          </div>
+        </div>
+
+        <div class="buy-form-card">
+          <h3>Получить ключ на почту</h3>
+          <form id="payment-form">
+            <label class="field-label" for="customer-email">Ваш Email (сюда придёт ключ и ссылка):</label>
+            <input 
+              type="email" 
+              id="customer-email" 
+              name="email" 
+              placeholder="name@example.ru" 
+              required
+            >
+
+            <label class="agree-row">
+              <input type="checkbox" id="agree-terms" required>
+              <span>
+                Согласен с условиями <a href="requisites.html" target="_blank">оферты</a> и обработкой email для доставки ключа.
+              </span>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-block" id="pay-btn">
+              Оплатить 150 ₽ через ЮKassa
+            </button>
+          </form>
+
+          <div id="payment-status" class="status-box" style="display: none;"></div>
+          <p class="pay-note">🔒 СБП, банковские карты РФ • Автоматическая выдача 24/7</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЧАСТЫЕ ВОПРОСЫ РОДИТЕЛЕЙ (КАК НА ГЛАВНОЙ) -->
+  <section class="section section-border">
+    <div class="container">
+      <div class="section-head">
+        <h2>Частые вопросы родителей</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <h4>Можно ли установить обе программы на один компьютер?</h4>
+          <p>Да, «Математический замок» и «Русский замок» полностью независимы друг от друга и могут работать на одном ПК одновременно.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Нужен ли интернет для работы программы после установки?</h4>
+          <p>Нет. Интернет нужен только один раз, чтобы скачать установщик и получить ключ на почту. После активации программа работает полностью автономно.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Как быстро приходит ключ после оплаты?</h4>
+          <p>Автоматически 24/7 — письмо со ссылкой на скачивание и индивидуальным 16-значным ключом приходит на указанный email в течение нескольких секунд после оплаты через ЮKassa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДВАЛ (ИДЕНТИЧЕН ГЛАВНОЙ СТРАНИЦЕ) -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 MathLock Studio • Самозанятый Жунин Дмитрий Андреевич (ИНН 352303323766)</div>
+      <div class="footer-links">
+        <a href="index.html">Все программы</a>
+        <a href="math.html">Математический замок</a>
+        <a href="requisites.html">Оферта и реквизиты</a>
+        <a href="mailto:ed.zhunin@mail.ru">Поддержка: ed.zhunin@mail.ru</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТЫ ДЕМО И ОПЛАТЫ -->
+  <script>
+    function normalizeRu(str) {
+      return str.trim().toLowerCase().replace(/ё/g, "е");
+    }
+
+    // 1. ДЕМО-ТРЕНАЖЁР ПО РУССКОМУ ЯЗЫКУ
+    const tasksPool = {
+      elementary: [
+        {
+          cat: "Правописание ЧА–ЩА • 2 класс",
+          q: "Вставьте букву: ч...ща",
+          hint: "Введите букву (а / я) или слово целиком",
+          answers: ["а", "чаща"],
+          rule: "Правило: сочетания ЧА и ЩА всегда пишутся с буквой А."
+        },
+        {
+          cat: "Безударная гласная • 3 класс",
+          q: "Вставьте букву: л...сной",
+          hint: "Проверочное слово: лес",
+          answers: ["е", "лесной"],
+          rule: "Правило: проверочное слово «лес», пишем букву Е."
+        },
+        {
+          cat: "Словарное слово • 3 класс",
+          q: "Вставьте букву: м...дведь",
+          hint: "Введите пропущенную букву или слово целиком",
+          answers: ["е", "медведь"],
+          rule: "Правило: словарное слово «медведь» пишется с буквой Е."
+        },
+        {
+          cat: "Непроизносимая согласная • 4 класс",
+          q: "Вставьте букву (или «-»): со...нце",
+          hint: "Проверочное слово: солнечный",
+          answers: ["л", "солнце"],
+          rule: "Правило: проверочное слово «солнечный», пишем букву Л."
+        },
+        {
+          cat: "Мягкий знак после шипящих • 4 класс",
+          q: "Нужен ли Ь? тиш... (да / нет)",
+          hint: "Существительное женского рода 3-го склонения",
+          answers: ["да", "ь", "тишь"],
+          rule: "Правило: в существительных 3-го склонения после шипящих пишется Ь (тишь)."
+        }
+      ],
+      middle: [
+        {
+          cat: "Чередование корней • 6 класс",
+          q: "Вставьте букву: прик...снуться",
+          hint: "Корень -кас- / -кос- (зависит от суффикса -а-)",
+          answers: ["о", "прикоснуться"],
+          rule: "Правило: в корне -кас-/-кос- пишется О, если за корнем нет суффикса -А-."
+        },
+        {
+          cat: "Приставки ПРЕ- / ПРИ- • 6 класс",
+          q: "Вставьте букву: пр...школьный",
+          hint: "Значение близости к чему-либо",
+          answers: ["и", "пришкольный"],
+          rule: "Правило: приставка ПРИ- пишется в значении близости (рядом со школой)."
+        },
+        {
+          cat: "Правописание Н и НН • 7 класс",
+          q: "Сколько Н? стекля...ый (н / нн)",
+          hint: "Слово-исключение из правила суффиксов -ан-/-ян-",
+          answers: ["нн", "стеклянный"],
+          rule: "Правило: «стеклянный, оловянный, деревянный» — исключения, пишутся с НН."
+        },
+        {
+          cat: "Правописание НЕ с глаголами • 5 класс",
+          q: "Как пишется: (не)навидеть (слитно / раздельно)",
+          hint: "Употребляется ли слово без НЕ?",
+          answers: ["слитно", "ненавидеть"],
+          rule: "Правило: без НЕ глагол «ненавидеть» не употребляется, поэтому пишется слитно."
+        },
+        {
+          cat: "Правописание приставок (ОГЭ) • 8 класс",
+          q: "Вставьте букву: бе...шумный",
+          hint: "Перед глухим согласным Ш пишется...",
+          answers: ["с", "бесшумный"],
+          rule: "Правило: перед глухим согласным Ш в приставке бес- пишется буква С."
+        }
+      ],
+      high: [
+        {
+          cat: "ЕГЭ №4 • Орфоэпия ФИПИ",
+          q: "Напишите слово, выделив УДАРНУЮ гласную ЗАГЛАВНОЙ буквой: звонит",
+          hint: "Пример записи: звОнит или звонИт",
+          answers: ["звонит"],
+          exactUpper: "звонИт",
+          rule: "Правило ФИПИ: в глаголе «звонИт» ударение падает на второй слог."
+        },
+        {
+          cat: "ЕГЭ №9 • Корни с чередованием",
+          q: "Вставьте букву: бл...стательный",
+          hint: "Корень -блест- / -блист- перед суффиксом -а-",
+          answers: ["и", "блистательный"],
+          rule: "Правило: в корне -блест-/-блист- пишется И, если после корня стоит суффикс -А-."
+        },
+        {
+          cat: "ЕГЭ №10 • Приставки",
+          q: "Вставьте букву: без...нициативный",
+          hint: "После русской приставки на согласную буква И меняется на...",
+          answers: ["ы", "безынициативный"],
+          rule: "Правило: после русских приставок на согласную (кроме меж- и сверх-) И меняется на Ы."
+        },
+        {
+          cat: "ЕГЭ №11 • Суффиксы",
+          q: "Вставьте букву: затм...вать",
+          hint: "Исключение среди глаголов на -овать/-евать/-ывать/-ивать",
+          answers: ["е", "затмевать"],
+          rule: "Правило: слово «затмевать» — исключение, перед ударным -ва- пишется Е."
+        },
+        {
+          cat: "ЕГЭ №5 • Паронимы",
+          q: "Выберите нужное слово: (одеть / надеть) пальто",
+          hint: "Надеть что-то на себя, одеть кого-то",
+          answers: ["надеть", "надеть пальто"],
+          rule: "Правило: надевают одежду (надеть пальто), а одевают кого-то (одеть ребёнка)."
+        }
+      ]
+    };
+
+    let currentLevel = "elementary";
+    let currentIndex = 0;
+    let solvedCount = 0;
+
+    const taskCategoryEl = document.getElementById("task-category");
+    const taskTextEl = document.getElementById("task-text");
+    const taskHintEl = document.getElementById("task-hint");
+    const demoForm = document.getElementById("demo-form");
+    const demoInput = document.getElementById("demo-answer");
+    const demoFeedback = document.getElementById("demo-feedback");
+    const solvedCountEl = document.getElementById("solved-count");
+    const nextTaskBtn = document.getElementById("next-task-btn");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+
+    function renderTask() {
+      const list = tasksPool[currentLevel];
+      const item = list[currentIndex % list.length];
+      taskCategoryEl.textContent = item.cat;
+      taskTextEl.textContent = item.q;
+      taskHintEl.textContent = item.hint;
+      demoInput.value = "";
+      demoInput.focus();
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLevel = btn.dataset.level;
+        currentIndex = 0;
+        demoFeedback.textContent = "Выполните задание, чтобы разблокировать рабочий стол!";
+        demoFeedback.className = "demo-msg";
+        renderTask();
+      });
+    });
+
+    nextTaskBtn.addEventListener("click", () => {
+      currentIndex++;
+      demoFeedback.textContent = "Новое задание загружено.";
+      demoFeedback.className = "demo-msg";
+      renderTask();
+    });
+
+    demoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rawVal = demoInput.value.trim();
+      const userVal = normalizeRu(rawVal);
+      const item = tasksPool[currentLevel][currentIndex % tasksPool[currentLevel].length];
+
+      let isCorrect = false;
+      if (item.exactUpper) {
+        isCorrect = rawVal.replace(/ё/g, "е").replace(/Ё/g, "Е") === item.exactUpper;
+      } else {
+        isCorrect = item.answers.includes(userVal);
+      }
+
+      if (isCorrect) {
+        solvedCount++;
+        solvedCountEl.textContent = solvedCount;
+        demoFeedback.textContent = "🎉 Верно! Замок открыт. Загружаем следующее задание...";
+        demoFeedback.className = "demo-msg ok";
+        currentIndex++;
+        setTimeout(renderTask, 1000);
+      } else {
+        demoFeedback.textContent = `❌ Неверно. ${item.rule}`;
+        demoFeedback.className = "demo-msg err";
+        demoInput.select();
+      }
+    });
+
+    // 2. ОПЛАТА ЧЕРЕЗ GOOGLE APPS SCRIPT + ЮKASSA (&product=russian)
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby1Z-_e1Ga_j4Mn0F5QOXgDp0VjJUCteeKKx7UgBhGeN9w7oW0wZuVhTPvvD4x_WI5M-w/exec";
+
+    const paymentForm = document.getElementById("payment-form");
+    const emailInput = document.getElementById("customer-email");
+    const payBtn = document.getElementById("pay-btn");
+    const statusBox = document.getElementById("payment-status");
+
+    // Обработка возврата после успешной оплаты (?paid=1)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("paid") === "1") {
+      statusBox.style.display = "block";
+      statusBox.className = "status-box ok";
+      statusBox.innerHTML = "✅ <strong>Оплата прошла успешно!</strong> Ключ активации для «Русского замка» и ссылка на скачивание отправлены на ваш email в течение нескольких секунд. Проверьте папку «Входящие» или «Спам».";
+      document.getElementById("buy").scrollIntoView({ behavior: "smooth" });
+    }
+
+    paymentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      payBtn.disabled = true;
+      payBtn.textContent = "Создаём платёж в ЮKassa...";
+      statusBox.style.display = "block";
+      statusBox.className = "status-box info";
+      statusBox.textContent = "Формируем ссылку на оплату, подождите 2–3 секунды...";
+
+      try {
+        const requestUrl = `${GAS_WEB_APP_URL}?email=${encodeURIComponent(email)}&product=russian`;
+        const response = await fetch(requestUrl, { method: "GET" });
+        const data = await response.json();
+
+        if (data && data.url) {
+          statusBox.textContent = "Переходим на страницу оплаты ЮKassa...";
+          window.location.href = data.url;
+        } else {
+          throw new Error(data.error || "Не удалось получить ссылку на оплату.");
+        }
+      } catch (err) {
+        statusBox.className = "status-box err";
+        statusBox.innerHTML = `Ошибка при создании платежа: ${err.message}. Попробуйте ещё раз или напишите в поддержку: <a href="mailto:ed.zhunin@mail.ru">ed.zhunin@mail.ru</a>.`;
+        payBtn.disabled = false;
+        payBtn.textContent = "Оплатить 150 ₽ через ЮKassa";
+      }
+    });
+  </script>
+</body>
+</html>
